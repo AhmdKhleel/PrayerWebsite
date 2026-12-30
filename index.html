@@ -22,6 +22,8 @@
       <a href="#download" data-i="navDownload">التحميل</a>
       <a href="#reviews" data-i="navReviews">التقييم</a>
       <a href="#developer" data-i="navDeveloper">المطوّر</a>
+      <a class="mobile-legal-link" href="privacy/" data-i="privacy">سياسة الخصوصية</a>
+      <a class="mobile-legal-link" href="terms/" data-i="terms">الشروط والأحكام</a>
     </nav>
     <span class="header-divider" aria-hidden="true"></span>
     <div class="head-actions">
@@ -140,7 +142,7 @@
   </div>
 
   <div class="feedback-grid">
-    <form class="feedback-form" id="feedbackForm">
+    <form class="feedback-form" id="feedbackForm" novalidate>
       <label data-i="yourRating">تقييمك للتطبيق</label>
       <div class="stars" id="stars" role="radiogroup" aria-label="Rating">
         <button type="button" data-star="1" role="radio" aria-checked="false" aria-label="1 star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></button>
@@ -150,30 +152,29 @@
         <button type="button" data-star="5" role="radio" aria-checked="false" aria-label="5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></button>
       </div>
       <label for="reviewName" data-i="yourName">اسمك (اختياري)</label>
-      <input id="reviewName" maxlength="60" placeholder="—" autocomplete="name">
-      <label for="reviewText" data-i="yourOpinion">رأيك أو ملاحظتك</label>
-      <textarea id="reviewText" rows="4" maxlength="1000" placeholder="..."></textarea>
+      <input id="reviewName" name="name" maxlength="60" placeholder="—" autocomplete="name">
+      <label for="reviewText" data-i="yourOpinion">رأيك أو ملاحظتك (اختياري)</label>
+      <textarea id="reviewText" name="message" rows="4" maxlength="1000" placeholder="..."></textarea>
       <div class="send-actions">
-        <button class="btn primary" type="submit"><span data-i="sendFeedback">إرسال الملاحظة</span><svg class="icon-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <a class="btn whatsapp" id="whatsappLink" href="https://wa.me/963964682330" target="_blank" rel="noopener"><span>WhatsApp</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.5L3.5 20.5l1.4-4.2a8.5 8.5 0 1 1 15.6-4.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></a>
+        <button class="btn primary" id="feedbackSubmit" type="submit"><span data-i="sendFeedback">إرسال الملاحظة</span><svg class="icon-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
-      <small data-i="feedbackNote">يمكنك إرسال تقييمك عبر البريد الإلكتروني أو واتساب. الاسم والرأي اختياريان.</small>
+      <p class="form-status" id="feedbackStatus" role="status" aria-live="polite" hidden></p>
+      <small data-i="feedbackNote">تُحفظ ملاحظتك مباشرة في قاعدة البيانات وتظهر ضمن التقييمات المنشورة. الاسم والرأي اختياريان.</small>
     </form>
 
-    <aside class="feedback-aside">
-      <div class="quote-mark" aria-hidden="true">“</div>
-      <h3 data-i="feedbackAsideTitle">كل ملاحظة تساعدني على تحسين التجربة.</h3>
-      <p data-i="feedbackAsideText">إذا واجهت مشكلة، أو لديك فكرة لميزة جديدة، أرسلها إليّ مباشرة.</p>
-      <a class="btn primary contact-box" href="mailto:Ahmd_Khleel@proton.me">
-        <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4.5 7.5 7.5 5.5 7.5-5.5"/></svg></span>
-        <span class="contact-text"><small data-i="emailLabel">البريد الإلكتروني</small><b dir="ltr">Ahmd_Khleel@proton.me</b></span>
-        <svg class="contact-arrow icon-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-      <a class="btn primary contact-box" href="https://wa.me/963964682330" target="_blank" rel="noopener">
-        <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.5L3.5 20.5l1.4-4.2a8.5 8.5 0 1 1 15.6-4.6z"/></svg></span>
-        <span class="contact-text"><small data-i="whatsappLabel">واتساب</small><b dir="ltr">+963 964 682 330</b></span>
-        <svg class="contact-arrow icon-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
+    <aside class="feedback-aside reviews-panel" aria-labelledby="reviewsPanelTitle">
+      <div class="reviews-panel-head">
+        <span class="eyebrow"><i></i><span data-i="reviewsPanelEyebrow">آراء المستخدمين</span></span>
+        <h3 id="reviewsPanelTitle" data-i="reviewsPanelTitle">تقييمات من جرّبوا التطبيق</h3>
+      </div>
+      <div class="reviews-summary" id="reviewsSummary">
+        <div class="summary-score">
+          <strong id="averageRating">—</strong>
+          <div class="summary-stars" id="averageStars" aria-hidden="true"></div>
+          <span id="reviewsCount">جارٍ تحميل التقييمات…</span>
+        </div>
+      </div>
+      <div class="reviews-list" id="reviewsList" aria-live="polite"></div>
     </aside>
   </div>
 </section>
@@ -187,18 +188,32 @@
       <p data-i="devBio">مصمم هويات بصرية ومواقع شخصية. أحوّل الأفكار إلى حضور بصري واضح ومتناسق، وأبني هويات ومواقع تساعد المشاريع على الظهور باحترافية.</p>
       <p data-i="devAppText">متتبع الصلاة مشروع أعمل على تطويره ليكون أداة بسيطة وعملية لمتابعة الصلوات اليومية.</p>
       <div class="dev-links">
-        <span class="social-handle" dir="ltr">@Ahmd_Khleel</span>
+        <a class="social-handle" href="https://x.com/Ahmd_Khleel" target="_blank" rel="noopener" dir="ltr" aria-label="X: @Ahmd_Khleel">@Ahmd_Khleel</a>
         <div class="dev-social" aria-label="Social media">
-          <a class="social-icon instagram" href="https://instagram.com/Ahmd_Khleel" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="fill" cx="17.5" cy="6.5" r="1"/></svg></a>
-          <a class="social-icon youtube" href="https://youtube.com/@Ahmd_Khleel" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M22 8s-.2-1.4-.8-2c-.8-.8-1.7-.8-2.1-.9C16.2 4.9 12 4.9 12 4.9s-4.2 0-7.1.2c-.4.1-1.3.1-2.1.9C2.2 6.6 2 8 2 8s-.2 1.7-.2 3.3v1.5C1.8 14.3 2 16 2 16s.2 1.4.8 2c.8.8 1.9.8 2.4.9 1.7.2 6.8.2 6.8.2s4.2 0 7.1-.2c.4-.1 1.3-.1 2.1-.9.6-.6.8-2 .8-2s.2-1.7.2-3.3v-1.5C22.2 9.7 22 8 22 8z"/><path class="cut" d="m10 9 5 3-5 3z"/></svg></a>
-          <a class="social-icon telegram" href="https://t.me/Ahmd_Khleel" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M21.7 4.4 18.5 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.5l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.4 3c.9-.3 1.7.2 1.3 1.4z"/></svg></a>
-          <a class="social-icon x-social" href="https://x.com/Ahmd_Khleel" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.6 22H2.4l7.3-8.4L1.8 2h6.5l4.5 6.8L18.9 2zm-1.1 18h1.7L7.3 3.9H5.5L17.8 20z"/></svg></a>
+          <a class="social-icon instagram" href="https://instagram.com/Ahmd_Khleel" target="_blank" rel="noopener" aria-label="Instagram"><img src="assets/icons/instagram.svg" alt="" width="44" height="44"></a>
+          <a class="social-icon youtube" href="https://youtube.com/@Ahmd_Khleel" target="_blank" rel="noopener" aria-label="YouTube"><img src="assets/icons/youtube.svg" alt="" width="44" height="44"></a>
+          <a class="social-icon telegram" href="https://t.me/Ahmd_Khleel" target="_blank" rel="noopener" aria-label="Telegram"><img src="assets/icons/telegram.svg" alt="" width="44" height="44"></a>
+          <a class="social-icon x-social" href="https://x.com/Ahmd_Khleel" target="_blank" rel="noopener" aria-label="X"><img src="assets/icons/x.svg" alt="" width="44" height="44"></a>
+          <a class="social-icon whatsapp" href="https://wa.me/963964682330" target="_blank" rel="noopener" aria-label="WhatsApp"><img src="assets/icons/whatsapp.svg" alt="" width="44" height="44"></a>
         </div>
       </div>
       <a class="btn primary personal-site-box" href="https://AhmadKhalel.com" target="_blank" rel="noopener">
-        <span data-i="personalSite">زيارة موقعي الشخصي</span>
+        <span data-i="personalSite">زيارة موقعي الشخصي · <span dir="ltr">AhmadKhalel.com</span></span>
         <svg class="icon-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
+      <div class="dev-contact">
+        <p class="dev-cta" data-i="devCta">تحتاج موقعاً شخصياً أو تطبيقاً؟ تواصل مع المطور</p>
+        <div class="dev-contact-actions">
+          <a class="btn ghost dev-contact-btn" href="mailto:Ahmd_Khleel@proton.me">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4.5 7.5 7.5 5.5 7.5-5.5"/></svg>
+            <span data-i="devEmail">البريد الإلكتروني</span>
+          </a>
+          <a class="btn whatsapp dev-contact-btn" href="https://wa.me/963964682330" target="_blank" rel="noopener">
+            <img class="btn-logo" src="assets/icons/whatsapp.svg" alt="" width="22" height="22">
+            <span data-i="devWhatsapp">واتساب</span>
+          </a>
+        </div>
+      </div>
     </div>
   </div>
 </section>

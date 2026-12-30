@@ -1,6 +1,20 @@
 (function () {
   "use strict";
 
+  /* =========================================================
+     Supabase configuration
+     Uses the same Prayer Tracker project as the Android app.
+     Run supabase/reviews.sql once in the Supabase SQL editor
+     to create the reviews table and its public policies.
+     ========================================================= */
+  const SUPABASE_URL = "https://muoaftmxukqvpdonfpai.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_6a8R9SdiLhvEplixwO6J8g_E5QCtNX1";
+  const REVIEWS_TABLE = "reviews";
+  const supabaseHeaders = {
+    apikey: SUPABASE_KEY,
+    Authorization: "Bearer " + SUPABASE_KEY
+  };
+
   const copy = {
     ar: {
       navFeatures: "المميزات",
@@ -13,7 +27,7 @@
       switchToEnglish: "Switch to English",
       switchToArabic: "التبديل إلى العربية",
       eyebrow: "عبادتك تستحق متابعة واعية",
-      heroTitle: "حافظ على صلاتك،<br><em>وتابع تقدّمك كل يوم.</em>",
+      heroTitle: "حافظ على صلاتك<br><em>وتابع تقدّمك كل يوم</em>",
       heroText: "متتبع الصلاة يساعدك على تسجيل صلواتك اليومية، ومراجعة إحصاءاتك، وبناء عادة أكثر انتظاماً — ببساطة وخصوصية.",
       downloadNow: "حمّل التطبيق",
       tryWeb: "جرّبه على الويب",
@@ -21,7 +35,7 @@
       dailyProgress: "تقدّمك اليومي",
       keepGoing: "استمر، خطوة كل يوم",
       featuresEyebrow: "مصمّم للبساطة والاستمرارية",
-      featuresTitle: "كل ما تحتاجه، <em>في مكان واحد.</em>",
+      featuresTitle: "كل ما تحتاجه <em>في مكان واحد</em>",
       featuresText: "أدوات عملية تساعدك على متابعة يومك دون تعقيد أو تشتيت.",
       f1Title: "متابعة الصلوات اليومية",
       f1Text: "سجّل حالة الصلوات الخمس لكل يوم، وارجع إلى الأيام السابقة عند الحاجة.",
@@ -36,7 +50,7 @@
       f6Title: "خصوصية ومرونة",
       f6Text: "يمكنك استخدام التطبيق كضيف، وتبقى سجلاتك محفوظة محلياً على جهازك أيضاً.",
       downloadEyebrow: "ابدأ رحلتك اليوم",
-      downloadTitle: "متتبع الصلاة،<br><em>رفيق يومك.</em>",
+      downloadTitle: "متتبع الصلاة<br><em>رفيق يومك</em>",
       downloadText: "حمّل إصدار Android أو افتح نسخة الويب مباشرة من المتصفح.",
       downloadApk: "تحميل APK للأندرويد",
       version: "الإصدار 3.4.0 · Android APK",
@@ -47,17 +61,26 @@
       yourName: "اسمك (اختياري)",
       yourOpinion: "رأيك أو ملاحظتك (اختياري)",
       sendFeedback: "إرسال الملاحظة",
-      feedbackNote: "يمكنك إرسال تقييمك عبر البريد الإلكتروني أو واتساب. الاسم والرأي اختياريان.",
-      feedbackAsideTitle: "كل ملاحظة تساعدني على تحسين التجربة.",
-      feedbackAsideText: "إذا واجهت مشكلة، أو لديك فكرة لميزة جديدة، أرسلها إليّ مباشرة.",
-      emailLabel: "البريد الإلكتروني",
-      whatsappLabel: "واتساب",
+      sendingFeedback: "جارٍ الإرسال…",
+      feedbackNote: " ",
+      feedbackSuccess: "شكراً لك! تم حفظ تقييمك بنجاح.",
+      feedbackError: "تعذّر إرسال تقييمك الآن. حاول مرة أخرى.",
+      ratingRequired: "اختر تقييماً بالنجوم أولاً.",
+      reviewsPanelEyebrow: "آراء المستخدمين",
+      reviewsPanelTitle: "تقييمات من جرّبوا التطبيق",
+      loadingReviews: "جارٍ تحميل التقييمات…",
+      reviewsEmpty: "لا توجد تقييمات منشورة بعد. كن أول من يشارك رأيه.",
+      reviewsUnavailable: "تعذّر تحميل التقييمات حالياً. حاول تحديث الصفحة.",
+      guestName: "زائر",
       devEyebrow: "خلف هذا التطبيق",
-      devTitle: "أهلاً، أنا <em>أحمد خليل.</em>",
+      devTitle: "أهلاً، أنا <em>أحمد خليل</em>",
       devBio: "مصمم هويات بصرية ومواقع شخصية. أحوّل الأفكار إلى حضور بصري واضح ومتناسق، وأبني هويات ومواقع تساعد المشاريع على الظهور باحترافية.",
       devAppText: "متتبع الصلاة مشروع أعمل على تطويره ليكون أداة بسيطة وعملية لمتابعة الصلوات اليومية.",
       socialLabel: "حسابات التواصل",
-      personalSite: "زيارة موقعي الشخصي",
+      personalSite: 'زيارة موقعي الشخصي · <span dir="ltr">AhmadKhalel.com</span>',
+      devCta: "تحتاج موقعاً شخصياً أو تطبيقاً؟ تواصل مع المطور",
+      devEmail: "Ahmd_Khleel@proton.me",
+      devWhatsapp: "+963964682330",
       terms: "الشروط والأحكام",
       privacy: "سياسة الخصوصية",
       backTop: "العودة للأعلى",
@@ -72,17 +95,7 @@
       viewPrivacy: "سياسة الخصوصية",
       viewTerms: "الشروط والأحكام",
       namePlaceholder: "اسمك (اختياري)",
-      opinionPlaceholder: "اكتب رأيك أو ملاحظتك هنا...",
-      ratingRequired: "اختر تقييماً بالنجوم أولاً.",
-      mailSubject: "ملاحظات تطبيق متتبع الصلاة",
-      mailIntro: "مرحباً أحمد،\n\nلدي ملاحظة حول تطبيق متتبع الصلاة:\n\n",
-      nameLabel: "الاسم: ",
-      rating: "التقييم: ",
-      opinionLabel: "الرأي أو الملاحظة: ",
-      chooserTitle: "كيف تفضّل إرسال تقييمك؟",
-      sendEmail: "إرسال بالبريد",
-      sendWhatsapp: "إرسال عبر واتساب",
-      close: "إغلاق"
+      opinionPlaceholder: "اكتب رأيك أو ملاحظتك هنا..."
     },
     en: {
       navFeatures: "Features",
@@ -95,7 +108,7 @@
       switchToEnglish: "Switch to English",
       switchToArabic: "Switch to Arabic",
       eyebrow: "A mindful way to stay consistent",
-      heroTitle: "Stay connected to prayer,<br><em>one day at a time.</em>",
+      heroTitle: "Stay connected to prayer<br><em>one day at a time</em>",
       heroText: "Prayer Tracker helps you log your daily prayers, review your progress, and build a more consistent routine — simply and privately.",
       downloadNow: "Download app",
       tryWeb: "Try the web app",
@@ -103,7 +116,7 @@
       dailyProgress: "Today's progress",
       keepGoing: "Keep going, one step at a time",
       featuresEyebrow: "Designed for clarity and consistency",
-      featuresTitle: "Everything you need, <em>in one place.</em>",
+      featuresTitle: "Everything you need <em>in one place</em>",
       featuresText: "Practical tools to help you stay aware of your day without clutter or distractions.",
       f1Title: "Daily prayer tracking",
       f1Text: "Log the status of all five prayers each day and revisit previous days whenever you need.",
@@ -118,7 +131,7 @@
       f6Title: "Privacy and flexibility",
       f6Text: "Use the app as a guest while keeping your records stored locally on your device too.",
       downloadEyebrow: "Start your journey today",
-      downloadTitle: "Prayer Tracker,<br><em>your daily companion.</em>",
+      downloadTitle: "Prayer Tracker<br><em>your daily companion</em>",
       downloadText: "Download the Android app or open the web version directly in your browser.",
       downloadApk: "Download Android APK",
       version: "Version 3.4.0 · Android APK",
@@ -129,17 +142,26 @@
       yourName: "Your name (optional)",
       yourOpinion: "Your review or feedback (optional)",
       sendFeedback: "Send feedback",
-      feedbackNote: "Send your rating by email or WhatsApp. Your name and written review are optional.",
-      feedbackAsideTitle: "Every note helps me make the experience better.",
-      feedbackAsideText: "If you encounter an issue or have an idea for a new feature, send it directly to me.",
-      emailLabel: "Email",
-      whatsappLabel: "WhatsApp",
+      sendingFeedback: "Sending…",
+      feedbackNote: " ",
+      feedbackSuccess: "Thank you! Your review has been saved.",
+      feedbackError: "Couldn't send your review right now. Please try again.",
+      ratingRequired: "Please select a star rating first.",
+      reviewsPanelEyebrow: "Community reviews",
+      reviewsPanelTitle: "What people are saying",
+      loadingReviews: "Loading reviews…",
+      reviewsEmpty: "No published reviews yet. Be the first to share your thoughts.",
+      reviewsUnavailable: "Reviews couldn't be loaded right now. Try refreshing the page.",
+      guestName: "Guest",
       devEyebrow: "The person behind the app",
-      devTitle: "Hello, I'm <em>Ahmad Khaleel.</em>",
+      devTitle: "Hello, I'm <em>Ahmad Khaleel</em>",
       devBio: "Visual identity and personal website designer. I turn ideas into a clear, consistent visual presence, with identities and sites that help projects look professional.",
       devAppText: "Prayer Tracker is a project I'm building to provide a simple, practical way to keep track of daily prayers.",
       socialLabel: "Social media",
-      personalSite: "Visit my personal website",
+      personalSite: 'Visit my personal website · <span dir="ltr">AhmadKhalel.com</span>',
+      devCta: "Need a personal website or an app? Get in touch with the developer.",
+      devEmail: "Ahmd_Khleel@proton.me",
+      devWhatsapp: "+963964682330",
       terms: "Terms & Conditions",
       privacy: "Privacy Policy",
       backTop: "Back to top",
@@ -154,17 +176,7 @@
       viewPrivacy: "Privacy Policy",
       viewTerms: "Terms & Conditions",
       namePlaceholder: "Your name (optional)",
-      opinionPlaceholder: "Write your review or feedback...",
-      ratingRequired: "Please select a star rating first.",
-      mailSubject: "Prayer Tracker feedback",
-      mailIntro: "Hello Ahmad,\n\nI'd like to share feedback about Prayer Tracker:\n\n",
-      nameLabel: "Name: ",
-      rating: "Rating: ",
-      opinionLabel: "Review or feedback: ",
-      chooserTitle: "How would you like to send your rating?",
-      sendEmail: "Send by email",
-      sendWhatsapp: "Send via WhatsApp",
-      close: "Close"
+      opinionPlaceholder: "Write your review or feedback..."
     }
   };
 
@@ -174,7 +186,12 @@
   const menuToggle = document.getElementById("menuToggle");
   const siteHeader = document.getElementById("siteHeader");
   const metaDesc = document.querySelector('meta[name="description"]');
-  let chooser = null;
+  const feedbackStatus = document.getElementById("feedbackStatus");
+  let lang = "ar";
+  let statusKey = null;
+  let statusType = "";
+  let reviews = [];
+  let reviewsStatus = "loading";
 
   function readLang() {
     try {
@@ -193,13 +210,175 @@
     }
   }
 
-  let lang = readLang() || ((navigator.language || "en").toLowerCase().startsWith("ar") ? "ar" : "en");
+  lang = readLang() || ((navigator.language || "en").toLowerCase().startsWith("ar") ? "ar" : "en");
 
-  function closeChooser() {
-    if (chooser) {
-      chooser.remove();
-      chooser = null;
+  function reviewsCountText(count) {
+    if (lang === "ar") {
+      if (count === 0) return "لا توجد تقييمات بعد";
+      if (count === 1) return "بناءً على تقييم واحد";
+      if (count === 2) return "بناءً على تقييمين";
+      if (count >= 3 && count <= 10) return "بناءً على " + count + " تقييمات";
+      return "بناءً على " + count + " تقييماً";
     }
+    return "Based on " + count + (count === 1 ? " review" : " reviews");
+  }
+
+  function createStarIcon(active) {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("aria-hidden", "true");
+    if (!active) svg.classList.add("off");
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", "m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z");
+    svg.appendChild(path);
+    return svg;
+  }
+
+  function renderStars(container, value) {
+    if (!container) return;
+    container.textContent = "";
+    for (let i = 1; i <= 5; i++) container.appendChild(createStarIcon(i <= value));
+  }
+
+  function buildReviewCard(review) {
+    const dict = copy[lang];
+    const card = document.createElement("article");
+    card.className = "review-card";
+
+    const top = document.createElement("div");
+    top.className = "review-top";
+
+    const author = document.createElement("span");
+    author.className = "review-author";
+    author.textContent = (review.name && String(review.name).trim()) || dict.guestName;
+
+    const date = document.createElement("time");
+    date.className = "review-date";
+    if (review.created_at) {
+      date.dateTime = review.created_at;
+      const parsed = new Date(review.created_at);
+      if (!isNaN(parsed.getTime())) {
+        try {
+          date.textContent = new Intl.DateTimeFormat(lang === "ar" ? "ar" : "en", {
+            year: "numeric",
+            month: "short",
+            day: "numeric"
+          }).format(parsed);
+        } catch (err) {
+          date.textContent = parsed.toLocaleDateString();
+        }
+      }
+    }
+
+    top.appendChild(author);
+    top.appendChild(date);
+    card.appendChild(top);
+
+    const stars = document.createElement("div");
+    stars.className = "review-stars";
+    stars.setAttribute("aria-label", lang === "ar" ? "التقييم " + (Number(review.rating) || 0) + " من 5" : (Number(review.rating) || 0) + " out of 5 stars");
+    renderStars(stars, Number(review.rating) || 0);
+    card.appendChild(stars);
+
+    if (review.message && String(review.message).trim()) {
+      const text = document.createElement("p");
+      text.className = "review-text";
+      text.textContent = String(review.message).trim();
+      card.appendChild(text);
+    }
+
+    return card;
+  }
+
+  function renderReviews() {
+    const list = document.getElementById("reviewsList");
+    if (!list) return;
+    const dict = copy[lang];
+    const avgEl = document.getElementById("averageRating");
+    const starsEl = document.getElementById("averageStars");
+    const countEl = document.getElementById("reviewsCount");
+
+    list.textContent = "";
+
+    if (reviewsStatus === "loading") {
+      if (avgEl) avgEl.textContent = "—";
+      renderStars(starsEl, 0);
+      if (countEl) countEl.textContent = dict.loadingReviews;
+      const loading = document.createElement("p");
+      loading.className = "reviews-state";
+      loading.textContent = dict.loadingReviews;
+      list.appendChild(loading);
+      return;
+    }
+
+    if (reviewsStatus === "error") {
+      if (avgEl) avgEl.textContent = "—";
+      renderStars(starsEl, 0);
+      if (countEl) countEl.textContent = dict.reviewsUnavailable;
+      const error = document.createElement("p");
+      error.className = "reviews-state";
+      error.textContent = dict.reviewsUnavailable;
+      list.appendChild(error);
+      return;
+    }
+
+    if (!reviews.length) {
+      if (avgEl) avgEl.textContent = "—";
+      renderStars(starsEl, 0);
+      if (countEl) countEl.textContent = reviewsCountText(0);
+      const empty = document.createElement("p");
+      empty.className = "reviews-state";
+      empty.textContent = dict.reviewsEmpty;
+      list.appendChild(empty);
+      return;
+    }
+
+    const count = reviews.length;
+    const average = reviews.reduce(function (sum, review) {
+      return sum + (Number(review.rating) || 0);
+    }, 0) / count;
+
+    if (avgEl) avgEl.textContent = average.toFixed(1);
+    renderStars(starsEl, Math.round(average));
+    if (countEl) countEl.textContent = reviewsCountText(count);
+
+    reviews.forEach(function (review) {
+      list.appendChild(buildReviewCard(review));
+    });
+  }
+
+  async function loadReviews() {
+    reviewsStatus = "loading";
+    renderReviews();
+    try {
+      const url = SUPABASE_URL + "/rest/v1/" + REVIEWS_TABLE +
+        "?select=id,name,rating,message,created_at&is_published=eq.true&order=created_at.desc&limit=1000";
+      const response = await fetch(url, { headers: supabaseHeaders, cache: "no-store" });
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      const data = await response.json();
+      reviews = Array.isArray(data) ? data : [];
+      reviewsStatus = "loaded";
+    } catch (err) {
+      console.warn("Reviews could not be loaded:", err);
+      reviews = [];
+      reviewsStatus = "error";
+    }
+    renderReviews();
+  }
+
+  function showFormStatus(key, type) {
+    statusKey = key || null;
+    statusType = type || "";
+    if (!feedbackStatus) return;
+    if (!statusKey) {
+      feedbackStatus.hidden = true;
+      feedbackStatus.textContent = "";
+      feedbackStatus.className = "form-status";
+      return;
+    }
+    feedbackStatus.hidden = false;
+    feedbackStatus.className = "form-status" + (statusType ? " " + statusType : "");
+    feedbackStatus.textContent = copy[lang][statusKey] || "";
   }
 
   function setLanguage(next) {
@@ -238,10 +417,14 @@
     const desc = lang === "ar" ? body.dataset.descAr : body.dataset.descEn;
     if (desc && metaDesc) metaDesc.setAttribute("content", desc);
 
-    closeChooser();
-  }
+    starButtons.forEach(function (button) {
+      const value = Number(button.dataset.star);
+      button.setAttribute("aria-label", lang === "ar" ? "تقييم " + value + " من 5" : value + " out of 5 stars");
+    });
 
-  setLanguage(lang);
+    showFormStatus(statusKey, statusType);
+    renderReviews();
+  }
 
   const yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
@@ -263,14 +446,23 @@
       const open = document.body.classList.toggle("menu-open");
       menuToggle.setAttribute("aria-expanded", String(open));
     });
-    document.addEventListener("click", function (event) {
+
+    const closeOnOutside = function (event) {
       if (!document.body.classList.contains("menu-open")) return;
-      if (event.target.closest(".site-header")) return;
+      const target = event.target;
+      if (target && target.closest && (target.closest("#menuToggle") || target.closest("#siteNav"))) return;
       closeMenu();
-    });
+    };
+    document.addEventListener("pointerdown", closeOnOutside);
+    document.addEventListener("touchstart", closeOnOutside, { passive: true });
+    document.addEventListener("click", closeOnOutside);
+
     window.addEventListener("resize", function () {
       if (window.innerWidth > 900) closeMenu();
     });
+    window.addEventListener("scroll", function () {
+      if (document.body.classList.contains("menu-open")) closeMenu();
+    }, { passive: true });
   }
 
   document.querySelectorAll(".main-nav a").forEach(function (link) {
@@ -278,10 +470,7 @@
   });
 
   document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape") {
-      closeMenu();
-      closeChooser();
-    }
+    if (event.key === "Escape") closeMenu();
   });
 
   if (siteHeader) {
@@ -314,7 +503,7 @@
   }
 
   /* ---------- Ripple on every clickable control ---------- */
-  const RIPPLE_SELECTOR = ".btn,.nav-cta,.main-nav a,.lang-switch,.menu-toggle,.social-icon,.stars button,.legal-back,.back-top,.chooser-close,.legal-links a";
+  const RIPPLE_SELECTOR = ".btn,.nav-cta,.main-nav a,.lang-switch,.menu-toggle,.social-icon,.social-handle,.stars button,.legal-back,.back-top,.legal-links a";
   document.addEventListener("pointerdown", function (event) {
     if (event.button !== undefined && event.button !== 0) return;
     const el = event.target.closest(RIPPLE_SELECTOR);
@@ -349,8 +538,9 @@
     });
   }
 
-  /* ---------- Star rating & feedback form ---------- */
+  /* ---------- Star rating & Supabase-backed feedback form ---------- */
   let rating = 0;
+  let feedbackSubmitting = false;
   const starButtons = Array.prototype.slice.call(document.querySelectorAll("[data-star]"));
 
   function drawStars() {
@@ -370,54 +560,61 @@
 
   const feedbackForm = document.getElementById("feedbackForm");
   if (feedbackForm) {
-    feedbackForm.addEventListener("submit", function (event) {
+    feedbackForm.addEventListener("submit", async function (event) {
       event.preventDefault();
+      const dict = copy[lang];
       const nameInput = document.getElementById("reviewName");
       const textInput = document.getElementById("reviewText");
       const name = nameInput ? nameInput.value.trim() : "";
       const message = textInput ? textInput.value.trim() : "";
-      const dict = copy[lang];
 
       if (!rating) {
-        alert(dict.ratingRequired);
+        showFormStatus("ratingRequired", "error");
         return;
       }
+      if (feedbackSubmitting) return;
 
-      let body = dict.mailIntro;
-      if (name) body += dict.nameLabel + name + "\n";
-      body += dict.rating + rating + "/5\n";
-      if (message) body += dict.opinionLabel + message + "\n";
-      body += "— Prayer Tracker 3.4.0";
+      const submitBtn = document.getElementById("feedbackSubmit");
+      const submitLabel = submitBtn ? submitBtn.querySelector("span") : null;
+      feedbackSubmitting = true;
+      if (submitBtn) submitBtn.disabled = true;
+      if (submitLabel) submitLabel.textContent = dict.sendingFeedback;
+      showFormStatus(null, "");
 
-      const subject = encodeURIComponent(dict.mailSubject);
-      const encoded = encodeURIComponent(body);
-
-      closeChooser();
-      chooser = document.createElement("div");
-      chooser.className = "send-chooser";
-      chooser.setAttribute("role", "dialog");
-      chooser.setAttribute("aria-modal", "true");
-      chooser.setAttribute("aria-labelledby", "chooserTitle");
-      chooser.innerHTML =
-        '<div class="send-chooser-card">' +
-          '<button type="button" class="chooser-close" aria-label="' + dict.close + '">×</button>' +
-          '<h3 id="chooserTitle">' + dict.chooserTitle + '</h3>' +
-          '<a class="btn primary chooser-btn" href="mailto:Ahmd_Khleel@proton.me?subject=' + subject + '&body=' + encoded + '">' +
-            '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m4.5 7.5 7.5 5.5 7.5-5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
-            '<span>' + dict.sendEmail + '</span>' +
-          '</a>' +
-          '<a class="btn whatsapp chooser-btn" href="https://wa.me/963964682330?text=' + encoded + '" target="_blank" rel="noopener">' +
-            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.5L3.5 20.5l1.4-4.2a8.5 8.5 0 1 1 15.6-4.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>' +
-            '<span>' + dict.sendWhatsapp + '</span>' +
-          '</a>' +
-        '</div>';
-
-      chooser.addEventListener("click", function (ev) {
-        if (ev.target === chooser || ev.target.closest(".chooser-close")) closeChooser();
-      });
-      document.body.appendChild(chooser);
-      const closeButton = chooser.querySelector(".chooser-close");
-      if (closeButton) closeButton.focus();
+      try {
+        const response = await fetch(SUPABASE_URL + "/rest/v1/" + REVIEWS_TABLE, {
+          method: "POST",
+          headers: Object.assign({}, supabaseHeaders, {
+            "Content-Type": "application/json",
+            Prefer: "return=minimal"
+          }),
+          body: JSON.stringify({
+            name: name || null,
+            rating: rating,
+            message: message || null
+          })
+        });
+        if (!response.ok) {
+          let detail = "";
+          try { detail = await response.text(); } catch (err) { /* ignore */ }
+          throw new Error("HTTP " + response.status + " " + detail);
+        }
+        feedbackForm.reset();
+        rating = 0;
+        drawStars();
+        showFormStatus("feedbackSuccess", "success");
+        loadReviews();
+      } catch (err) {
+        console.warn("Review could not be saved:", err);
+        showFormStatus("feedbackError", "error");
+      } finally {
+        feedbackSubmitting = false;
+        if (submitBtn) submitBtn.disabled = false;
+        if (submitLabel) submitLabel.textContent = copy[lang].sendFeedback;
+      }
     });
   }
+
+  setLanguage(lang);
+  loadReviews();
 })();
